@@ -2,6 +2,10 @@
 
 A Model Context Protocol (MCP) server for accessing and visualizing SolarWinds Observability logs.
 
+<a href="https://glama.ai/mcp/servers/bl0xz37gi9">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/bl0xz37gi9/badge" alt="SolarWinds Logs Server MCP server" />
+</a>
+
 ## Note - 
 
 This server is currently incomplete as it does not support 
