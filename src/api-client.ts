@@ -7,14 +7,17 @@ import { SolarWindsSearchParams, SolarWindsSearchResponse, LogsArchivesResponse 
 export class SolarWindsApiClient {
   private readonly apiToken: string;
   private readonly axiosInstance: AxiosInstance;
-  private readonly baseUrl = 'https://api.na-01.cloud.solarwinds.com/v1';
+  private readonly baseUrl: string;
 
   /**
    * Create a new SolarWinds Observability API client
    * @param apiToken SolarWinds Observability API token
+   * @param region Data center region used in the API endpoint calls
+   *   (e.g. na-01, ap-01, eu-01). Must match the token's data center.
    */
-  constructor(apiToken: string) {
+  constructor(apiToken: string, region = 'na-01') {
     this.apiToken = apiToken;
+    this.baseUrl = `https://api.${region}.cloud.solarwinds.com/v1`;
     this.axiosInstance = axios.create({
       baseURL: this.baseUrl,
       headers: {

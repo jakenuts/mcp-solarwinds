@@ -10,6 +10,8 @@ import { z } from 'zod';
 export interface SolarWindsConfig {
   /** SolarWinds Observability API token */
   apiToken: string;
+  /** SolarWinds Observability data center region (e.g. na-01, ap-01, eu-01) */
+  region: string;
 }
 
 /**

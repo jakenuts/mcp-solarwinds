@@ -30,7 +30,7 @@ async function main() {
     const config = getConfig();
     
     // Create API client
-    const apiClient = new SolarWindsApiClient(config.apiToken);
+    const apiClient = new SolarWindsApiClient(config.apiToken, config.region);
     
     // Register tools
     registerTools(server, apiClient);
