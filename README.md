@@ -5,10 +5,11 @@ A Model Context Protocol (MCP) server for accessing and visualizing SolarWinds O
 ## Note - 
 
 This server is currently incomplete as it does not support 
-structured data search (a limitation of the REST API?). I'm
-uncertain if it also needs to accept a data center to use
-in the api endpoint calls. Will address both when time allows 
-(needed it for a real work problem, have to fix that first)
+structured data search (a limitation of the REST API?). Will 
+address when time allows (needed it for a real work problem, 
+have to fix that first). The data center to use in the api 
+endpoint calls can be selected with `SOLARWINDS_REGION` 
+(defaults to `na-01`).
 
 ### Tools
 
@@ -123,6 +124,13 @@ There are multiple ways to provide the API token:
 1. **MCP Settings Configuration (Recommended)**: Configure the token in your MCP settings file
 2. **Environment Variable**: Set the `SOLARWINDS_API_TOKEN` environment variable
 3. **Local .env File (For Testing)**: Create a `.env` file in the project root with `SOLARWINDS_API_TOKEN=your-token`
+
+### Data Center Region
+
+API tokens are tied to the data center your organization is hosted in. If it is not the
+default `na-01`, set the `SOLARWINDS_REGION` environment variable (e.g. `ap-01`, `eu-01`)
+in your MCP settings alongside the token. Without it, API calls to another data center
+fail with an "Invalid API token" error even when the token is valid.
 
 For local testing, you can:
 1. Copy `.env.example` to `.env` and add your token

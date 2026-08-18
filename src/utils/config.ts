@@ -9,7 +9,10 @@ import path from 'path';
  * 1. SOLARWINDS_API_TOKEN environment variable
  * 2. Local .env file in the current directory (for testing)
  * 3. MCP configuration file (handled by the MCP framework)
- * 
+ *
+ * The optional SOLARWINDS_REGION environment variable selects the data center
+ * used in the API endpoint calls (e.g. na-01, ap-01, eu-01). Defaults to na-01.
+ *
  * @returns The SolarWinds Observability configuration
  * @throws {Error} If the API token is not provided
  */
@@ -45,7 +48,11 @@ export function getConfig(): SolarWindsConfig {
       'Please provide it in your MCP configuration or create a .env file for testing.');
   }
 
+  // API tokens are tied to a data center, so the region must match the token's.
+  const region = process.env.SOLARWINDS_REGION || 'na-01';
+
   return {
     apiToken,
+    region,
   };
 }
